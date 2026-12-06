@@ -1,0 +1,539 @@
+{
+  "_comment": "Firestore schema for Maishafiti. Flat collections use composite docIds (e.g. {groupId}_{userId}). Subcollections are nested under their parent doc.",
+  "collections": {
+
+    "policies": {
+      "_docId": "{policyId}  (auto push-id from RTDB)",
+      "_description": "Insurance policy product definitions",
+      "fields": {
+        "title": "String",
+        "description": "String",
+        "category": "String  // 'individual' | 'corporate'",
+        "membership": "String",
+        "residency": "String",
+        "features": "List<String>",
+        "documents": "List<String>",
+        "allowDependents": "Boolean",
+        "requiresMedical": "Boolean",
+        "isActive": "Boolean",
+        "coverImageUrl": "String?",
+        "createdAt": "int  // ms since epoch"
+      }
+    },
+
+    "posts": {
+      "_docId": "{postId}  (auto push-id)",
+      "_description": "CMS blog/news posts",
+      "fields": {
+        "title": "String",
+        "body": "String",
+        "imageUrl": "String?",
+        "authorId": "String",
+        "category": "String?",
+        "isPublished": "Boolean",
+        "createdAt": "int"
+      }
+    },
+
+    "users": {
+      "_docId": "{userId}  (Firebase Auth UID)",
+      "_description": "User profile data",
+      "fields": {
+        "uid": "String",
+        "email": "String",
+        "displayName": "String",
+        "username": "String",
+        "photoUrl": "String?",
+        "phoneNumber": "String?",
+        "role": "String  // 'admin' | 'agent' | 'user'",
+        "themeColor": "String?",
+        "createdAt": "int"
+      }
+    },
+
+    "socialUsers": {
+      "_docId": "{userId}",
+      "_description": "Public social profile (visible to other users)",
+      "fields": {
+        "uid": "String",
+        "displayName": "String",
+        "username": "String",
+        "photoUrl": "String?",
+        "bio": "String?",
+        "friendCount": "int",
+        "postCount": "int"
+      }
+    },
+
+    "settings": {
+      "_docId": "{userId}",
+      "_description": "Per-user app settings",
+      "fields": {
+        "notificationsEnabled": "Boolean",
+        "darkMode": "Boolean",
+        "language": "String"
+      }
+    },
+
+    "payments": {
+      "_docId": "{userId}",
+      "_description": "Parent doc (no fields); holds subcollection",
+      "subcollections": {
+        "records": {
+          "_docId": "{paymentId}",
+          "fields": {
+            "amount": "number",
+            "currency": "String",
+            "status": "String  // 'pending' | 'completed' | 'failed'",
+            "method": "String",
+            "policyId": "String?",
+            "createdAt": "int"
+          }
+        }
+      }
+    },
+
+    "pesapalTransactions": {
+      "_docId": "{orderTrackingId}",
+      "_description": "Raw PesaPal payment callbacks",
+      "fields": {
+        "orderTrackingId": "String",
+        "merchantReference": "String",
+        "status": "String",
+        "amount": "number",
+        "createdAt": "int"
+      }
+    },
+
+    "userSubscriptions": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; holds subcollection",
+      "subcollections": {
+        "records": {
+          "_docId": "{subscriptionId}",
+          "fields": {
+            "policyId": "String",
+            "startDate": "int",
+            "endDate": "int",
+            "status": "String  // 'active' | 'expired' | 'cancelled'",
+            "premium": "number",
+            "createdAt": "int"
+          }
+        }
+      }
+    },
+
+    "issuedPolicies": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; holds subcollection",
+      "subcollections": {
+        "records": {
+          "_docId": "{policyRecordId}",
+          "fields": {
+            "policyId": "String",
+            "policyNumber": "String",
+            "holderName": "String",
+            "startDate": "int",
+            "endDate": "int",
+            "status": "String",
+            "createdAt": "int"
+          }
+        }
+      }
+    },
+
+    "dailyLogs": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; daily health metric logs",
+      "subcollections": {
+        "entries": {
+          "_docId": "{date}  (YYYY-MM-DD)",
+          "fields": {
+            "steps": "int",
+            "calories": "int",
+            "distanceMeters": "int",
+            "activeMinutes": "int",
+            "heartRate": "int?",
+            "sleep": "int?  // minutes",
+            "fitiPoints": "int",
+            "timestamp": "int"
+          }
+        }
+      }
+    },
+
+    "liveSessions": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; real-time workout sessions",
+      "subcollections": {
+        "sessions": {
+          "_docId": "{sessionId}",
+          "fields": {
+            "type": "String  // 'walk' | 'run' | 'cycle' | ...",
+            "startTime": "int",
+            "endTime": "int?",
+            "steps": "int",
+            "distanceMeters": "int",
+            "calories": "int",
+            "isActive": "Boolean"
+          }
+        }
+      }
+    },
+
+    "loggedSessions": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; completed session summaries",
+      "subcollections": {
+        "entries": {
+          "_docId": "{date}",
+          "fields": {
+            "type": "String",
+            "duration": "int  // seconds",
+            "steps": "int",
+            "distanceMeters": "int",
+            "calories": "int",
+            "timestamp": "int"
+          }
+        }
+      }
+    },
+
+    "devices": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; linked wearable/health devices",
+      "subcollections": {
+        "items": {
+          "_docId": "{deviceId}",
+          "fields": {
+            "name": "String",
+            "type": "String",
+            "platform": "String  // 'android' | 'ios' | 'fitbit' | ...",
+            "lastSynced": "int",
+            "isActive": "Boolean"
+          }
+        }
+      }
+    },
+
+    "socialPosts": {
+      "_docId": "{postId}  (auto push-id)",
+      "_description": "User-generated social feed posts",
+      "fields": {
+        "authorId": "String  // injected from RTDB path key",
+        "content": "String",
+        "imageUrl": "String?",
+        "likeCount": "int",
+        "commentCount": "int",
+        "groupId": "String?  // null = public",
+        "createdAt": "int"
+      }
+    },
+
+    "comments": {
+      "_docId": "{postId}",
+      "_description": "Parent doc; post comments",
+      "subcollections": {
+        "entries": {
+          "_docId": "{commentId}",
+          "fields": {
+            "authorId": "String",
+            "content": "String",
+            "createdAt": "int"
+          }
+        }
+      }
+    },
+
+    "postLikes": {
+      "_docId": "{postId}",
+      "_description": "Parent doc; users who liked a post",
+      "subcollections": {
+        "likes": {
+          "_docId": "{userId}",
+          "_description": "Existence of this doc = liked",
+          "fields": {
+            "likedAt": "int?"
+          }
+        }
+      }
+    },
+
+    "feed": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; personalised social feed for each user",
+      "subcollections": {
+        "entries": {
+          "_docId": "{postId}",
+          "fields": {
+            "createdAt": "int"
+          }
+        }
+      }
+    },
+
+    "messages": {
+      "_docId": "{conversationId}  (e.g. uid1_uid2)",
+      "_description": "Parent doc; peer-to-peer chat messages",
+      "subcollections": {
+        "entries": {
+          "_docId": "{messageId}",
+          "fields": {
+            "senderId": "String",
+            "text": "String?",
+            "imageUrl": "String?",
+            "type": "String  // 'text' | 'image'",
+            "timestamp": "int",
+            "read": "Boolean"
+          }
+        }
+      }
+    },
+
+    "conversations": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; user's active DM conversation list",
+      "subcollections": {
+        "chats": {
+          "_docId": "{conversationId}",
+          "fields": {
+            "otherUserId": "String",
+            "lastMessage": "String",
+            "lastMessageAt": "int",
+            "unreadCount": "int"
+          }
+        }
+      }
+    },
+
+    "supportMessages": {
+      "_docId": "{conversationId}  (e.g. support_{userId}_{timestamp})",
+      "_description": "Parent doc; support chat messages",
+      "subcollections": {
+        "entries": {
+          "_docId": "{messageId}",
+          "fields": {
+            "senderId": "String",
+            "text": "String",
+            "timestamp": "int",
+            "isAgent": "Boolean"
+          }
+        }
+      }
+    },
+
+    "supportConversations": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; user's support chat list",
+      "subcollections": {
+        "chats": {
+          "_docId": "{conversationId}",
+          "fields": {
+            "agentId": "String?",
+            "lastMessage": "String",
+            "lastMessageAt": "int",
+            "unreadCount": "int",
+            "status": "String  // 'open' | 'resolved'"
+          }
+        }
+      }
+    },
+
+    "friends": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; user's friends list",
+      "subcollections": {
+        "list": {
+          "_docId": "{friendUserId}",
+          "fields": {
+            "since": "int  // ms timestamp when friendship was established"
+          }
+        }
+      }
+    },
+
+    "friendRequests": {
+      "_docId": "{toUserId}_{fromUserId}  (composite)",
+      "_description": "Flat pending friend requests",
+      "fields": {
+        "toUserId": "String",
+        "fromUserId": "String",
+        "sentAt": "int",
+        "status": "String  // 'pending' | 'accepted' | 'declined'"
+      }
+    },
+
+    "groups": {
+      "_docId": "{groupId}  (auto push-id)",
+      "_description": "Wellness / social groups",
+      "fields": {
+        "name": "String",
+        "description": "String?",
+        "imageUrl": "String?",
+        "creatorId": "String",
+        "memberCount": "int",
+        "isPrivate": "Boolean",
+        "createdAt": "int"
+      }
+    },
+
+    "groupMembers": {
+      "_docId": "{groupId}_{userId}  (composite)",
+      "_description": "Flat group membership records",
+      "fields": {
+        "groupId": "String",
+        "userId": "String",
+        "isActive": "Boolean",
+        "role": "String  // 'admin' | 'member'",
+        "joinedAt": "int?",
+        "requestedAt": "int?"
+      }
+    },
+
+    "groupFeed": {
+      "_docId": "{groupId}_{postId}  (composite)",
+      "_description": "Index of posts belonging to a group",
+      "fields": {
+        "groupId": "String",
+        "postId": "String",
+        "authorId": "String",
+        "createdAt": "int"
+      }
+    },
+
+    "challenges": {
+      "_docId": "{challengeId}  (auto push-id)",
+      "_description": "Wellness challenges",
+      "fields": {
+        "title": "String",
+        "description": "String?",
+        "metric": "String  // 'steps' | 'calories' | 'distanceMeters' | ...",
+        "unit": "String",
+        "target": "number",
+        "startDate": "int",
+        "endDate": "int",
+        "imageUrl": "String?",
+        "scope": "String  // 'public' | 'group'",
+        "groupId": "String?",
+        "creatorId": "String",
+        "participantCount": "int"
+      }
+    },
+
+    "challengeParticipants": {
+      "_docId": "{challengeId}_{userId}  (composite)",
+      "_description": "Flat challenge participation records",
+      "fields": {
+        "challengeId": "String",
+        "userId": "String",
+        "currentValue": "number",
+        "completed": "Boolean",
+        "joinedAt": "int"
+      }
+    },
+
+    "leaderboard": {
+      "_docId": "{challengeId}_{userId}  (composite)",
+      "_description": "Flat leaderboard entries per challenge",
+      "fields": {
+        "challengeId": "String",
+        "userId": "String",
+        "rank": "int",
+        "value": "number",
+        "updatedAt": "int"
+      }
+    },
+
+    "notifications": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; per-user notification inbox",
+      "subcollections": {
+        "items": {
+          "_docId": "{notificationId}",
+          "fields": {
+            "type": "String  // 'friendRequest' | 'like' | 'comment' | 'challenge' | ...",
+            "title": "String",
+            "body": "String",
+            "senderId": "String?",
+            "referenceId": "String?",
+            "read": "Boolean",
+            "createdAt": "int"
+          }
+        }
+      }
+    },
+
+    "dailyGoals": {
+      "_docId": "{userId}",
+      "_description": "User's personal daily health targets",
+      "fields": {
+        "steps": "int",
+        "calories": "int",
+        "distanceMeters": "int",
+        "activeMinutes": "int",
+        "heartRate": "int",
+        "sleep": "int  // minutes",
+        "fitiPoints": "int"
+      }
+    },
+
+    "chats": {
+      "_docId": "{userId}",
+      "_description": "Parent doc; AI chat sessions per user",
+      "subcollections": {
+        "sessions": {
+          "_docId": "{sessionId}",
+          "fields": {
+            "title": "String",
+            "timestamp": "int",
+            "isPinned": "Boolean"
+          },
+          "subcollections": {
+            "messages": {
+              "_docId": "{messageId}",
+              "fields": {
+                "user": "String  // user message text",
+                "model": "String  // AI response text",
+                "timestamp": "int"
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "feedback": {
+      "_docId": "{feedbackId}  (auto push-id)",
+      "_description": "User-submitted app feedback",
+      "fields": {
+        "fromUserId": "String",
+        "text": "String",
+        "rating": "int?",
+        "category": "String?",
+        "createdAt": "int"
+      }
+    },
+
+    "roundRobin": {
+      "_docId": "{agentUserId}",
+      "_description": "Support agent round-robin assignment state",
+      "fields": {
+        "active": "Boolean",
+        "lastAssignedAt": "int"
+      }
+    },
+
+    "supportIndex": {
+      "_docId": "{conversationId}  (e.g. support_{userId}_{timestamp})",
+      "_description": "Admin index of all support conversations",
+      "fields": {
+        "userId": "String",
+        "agentId": "String?",
+        "status": "String  // 'open' | 'resolved'",
+        "lastMessageAt": "int",
+        "lastMessage": "String",
+        "unreadCount": "int"
+      }
+    }
+  }
+}

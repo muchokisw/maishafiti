@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "744034422987",
+    "firebase_url": "https://jubileemaishafiti-default-rtdb.firebaseio.com",
+    "project_id": "jubileemaishafiti",
+    "storage_bucket": "jubileemaishafiti.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:744034422987:android:c65db6a7dd0d48414c4b4e",
+        "android_client_info": {
+          "package_name": "com.example.maishafiti"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "744034422987-5gl2255u1c2mj77ke1ebucdr1md5rvs2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.maishafiti",
+            "certificate_hash": "4c4ea6db4bf47b9ad68b4b0a70c5b5c5f740b050"
+          }
+        },
+        {
+          "client_id": "744034422987-sl3lmmelli706kktq3mfkuddsucv66li.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjyEouqTFXKaIBpMhLoQ8fnw4SYb9JKww"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "744034422987-sl3lmmelli706kktq3mfkuddsucv66li.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "744034422987-8oseoj41eos06q9dt2r58itg4516lrml.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.maishafiti"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,456 @@
+{
+  "billingPlans": {
+    "{policyId}": {
+      "{numberOfBeneficiaries}": {
+        "amount": "number",
+        "currency": "string",
+        "name": "string",
+        "payPalPlanId": "string"
+      }
+    }
+  },
+  "challengeParticipants": {
+    "{challengeId}": {
+      "{userId}": {
+        "completed": "boolean",
+        "currentValue": "number",
+        "joinedAt": "timestamp"
+      }
+    }
+  },
+  "challenges": {
+    "{challengeId}": {
+      "createdBy": "string",
+      "description": "string",
+      "endDate": "timestamp",
+      "groupId": "string (optional)",
+      "imageUrl": "string",
+      "isActive": "boolean",
+      "metric": "string",
+      "scope": "string",
+      "startDate": "timestamp",
+      "target": "number",
+      "title": "string",
+      "unit": "string"
+    }
+  },
+  "chats": {
+    "{userId}": {
+      "{sessionId}": {
+        "isPinned": "boolean",
+        "messages": {
+          "{messageId}": {
+            "model": "string",
+            "timestamp": "number",
+            "user": "string"
+          }
+        },
+        "timestamp": "number",
+        "title": "string"
+      }
+    }
+  },
+  "comments": {
+    "{postId}": {
+      "{commentId}": {
+        "createdAt": "timestamp",
+        "text": "string",
+        "userId": "string"
+      }
+    }
+  },
+  "conversations": {
+    "{userId}": {
+      "{conversationId}": {
+        "lastMessage": "string",
+        "lastMessageAt": "number",
+        "otherUserId": "string",
+        "unreadCount": "number"
+      }
+    }
+  },
+  "dailyGoals": {
+    "{userId}": {
+      "calories": "number",
+      "distanceMeters": "number",
+      "fitiPoints": "number",
+      "mindfulnessMinutes": "number",
+      "mindfulnessSessions": "number",
+      "moveMinutes": "number",
+      "sleep": "number",
+      "steps": "number",
+      "waterMl": "number",
+      "workoutMinutes": "number",
+      "workoutSessions": "number"
+    }
+  },
+  "dailyLogs": {
+    "{userId}": {
+      "{YYYY-MM-DD}": {
+        "calories": "number",
+        "distanceMeters": "number",
+        "fitiPoints": "number",
+        "mindfulnessMinutes": "number",
+        "mindfulnessSessions": "number",
+        "moveMinutes": "number",
+        "steps": "number",
+        "waterMl": "number",
+        "workoutMinutes": "number",
+        "workoutSessions": "number"
+      }
+    }
+  },
+  "devices": {
+    "{userId}": {
+      "{deviceId}": {
+        "connected": "boolean",
+        "displayName": "string",
+        "fitbitUserId": "string",
+        "lastSync": "timestamp",
+        "model": "string",
+        "syncedMetrics": "string",
+        "type": "string"
+      }
+    }
+  },
+  "feed": {
+    "{userId}": {
+      "{postId}": {
+        "createdAt": "timestamp"
+      }
+    }
+  },
+  "feedback": {
+    "{feedbackId}": {
+      "createdAt": "timestamp",
+      "fromUserId": "string",
+      "message": "string"
+    }
+  },
+  "friendRequests": {
+    "{toUserId}": {
+      "{fromUserId}": {
+        "sentAt": "timestamp",
+        "status": "string"
+      }
+    }
+  },
+  "groupFeed": {
+    "{groupId}": {
+      "{socialPostId}": {
+        "createdAt": "timestamp"
+      }
+    }
+  },
+  "groupMembers": {
+    "{groupId}": {
+      "{userId}": {
+        "isActive": "boolean",
+        "joinedAt": "timestamp",
+        "requestedAt": "timestamp",
+        "role": "string"
+      }
+    }
+  },
+  "groups": {
+    "{groupId}": {
+      "avatarUrl": "string",
+      "createdAt": "timestamp",
+      "createdBy": "string",
+      "description": "string",
+      "isPublic": "boolean",
+      "memberCount": "number",
+      "name": "string"
+    }
+  },
+  "issuedPolicies": {
+    "{userId}": {
+      "{issuedPolicyId}": {
+        "beneficiariesCount": "number",
+        "endDate": "string (ISO 8601)",
+        "issuedAt": "string (ISO 8601)",
+        "paymentMethod": "string",
+        "policyId": "string",
+        "policyNumber": "string",
+        "premium": "number",
+        "startDate": "string (ISO 8601)",
+        "userId": "string"
+      }
+    }
+  },
+  "leaderboard": {
+    "{challengeId}": {
+      "{userId}": {
+        "rank": "number",
+        "updatedAt": "timestamp",
+        "value": "number"
+      }
+    }
+  },
+  "liveSessions": {
+    "{userId}": {
+      "{sessionId}": {
+        "activityType": "string",
+        "calories": "number",
+        "date": "string (YYYY-MM-DD)",
+        "distanceMeters": "number",
+        "durationSeconds": "number",
+        "endTime": "string (ISO 8601)",
+        "fitiPoints": "number",
+        "id": "string",
+        "routePoints": "string (JSON array)",
+        "startTime": "string (ISO 8601)",
+        "steps": "number",
+        "userId": "string"
+      }
+    }
+  },
+  "loggedSessions": {
+    "{userId}": {
+      "{date}": {
+        "activityType": "string",
+        "calories": "number",
+        "distanceMeters": "number",
+        "durationSeconds": "number",
+        "endTime": "string",
+        "startTime": "string",
+        "steps": "number"
+      }
+    }
+  },
+  "messages": {
+    "{conversationId}": {
+      "{messageId}": {
+        "createdAt": "timestamp",
+        "read": "boolean",
+        "senderUserId": "string",
+        "text": "string"
+      }
+    }
+  },
+  "notifications": {
+    "{notificationId}": {
+      "body": "string",
+      "createdAt": "timestamp",
+      "fromUserId": "string",
+      "payload": "object",
+      "read": "boolean",
+      "title": "string",
+      "type": "string"
+    }
+  },
+  "payments": {
+    "{userId}": {
+      "{paymentId}": {
+        "amount": "number (KES)",
+        "beneficiariesCount": "number",
+        "billingPeriod": "string (monthly | yearly)",
+        "createdAt": "number (ms)",
+        "issuedPolicyId": "string | null",
+        "merchantReference": "string",
+        "method": "string (pesapal)",
+        "orderTrackingId": "string",
+        "paymentMethod": "string | null",
+        "planId": "string",
+        "policyId": "string",
+        "status": "string (pending | completed | failed)",
+        "subscriptionId": "string | null",
+        "type": "string (subscription | one_time)",
+        "updatedAt": "number (ms)"
+      }
+    }
+  },
+  "pesapalTransactions": {
+    "{orderTrackingId}": {
+      "amount": "number",
+      "callbackNotified": "boolean",
+      "confirmationCode": "string | null",
+      "createdAt": "number (ms)",
+      "currency": "string (KES)",
+      "ipnNotified": "boolean",
+      "merchantReference": "string",
+      "paymentAccount": "string | null",
+      "paymentId": "string",
+      "paymentMethod": "string | null",
+      "rawStatusResponse": "string | null (JSON)",
+      "statusCode": "number | null (0=INVALID, 1=COMPLETED, 2=FAILED, 3=REVERSED)",
+      "statusDescription": "string",
+      "updatedAt": "number (ms)",
+      "userId": "string"
+    }
+  },
+  "policies": {
+    "{policyId}": {
+      "category": "string",
+      "eligibility": {
+        "allowDependents": "boolean",
+        "maxChildAge": "number",
+        "maxParentAge": "number",
+        "maxPrincipalAge": "number",
+        "membershipType": "string",
+        "minGroupSize": "number",
+        "minPrincipalAge": "number",
+        "requiredDocuments": ["string"],
+        "requiresMedicalExam": "boolean",
+        "residencyStatus": "string"
+      },
+      "features": ["string"],
+      "hospitalNetworkLevel": "string",
+      "imageUrl": "string",
+      "isActive": "boolean",
+      "limits": {
+        "benefitLimitPerDay": "number",
+        "benefitSubLimits": {
+          "dental": "number",
+          "lastExpense": "number",
+          "maternity": "number",
+          "optical": "number"
+        },
+        "coPayAmount": "number",
+        "coPayPercentage": "number",
+        "inpatientMax": "number",
+        "outpatientMax": "number",
+        "overallAnnualLimit": "number"
+      },
+      "name": "string",
+      "panelType": "string",
+      "policyNumber": "string",
+      "price": "number",
+      "reimbursementRate": "number",
+      "rewardEligible": "boolean",
+      "shortDescription": "string",
+      "targetAudience": "string",
+      "timestamp": "number",
+      "waitingPeriods": {
+        "waitingPeriodAccident": "number",
+        "waitingPeriodChronic": "number",
+        "waitingPeriodGeneral": "number",
+        "waitingPeriodMaternity": "number"
+      },
+      "wellnessServices": ["string"]
+    }
+  },
+  "postLikes": {
+    "{postId}": {
+      "{userId}": {
+        "likedAt": "timestamp"
+      }
+    }
+  },
+  "posts": {
+    "{postId}": {
+      "author": "string",
+      "content": "string",
+      "contentUrl": "string",
+      "isActive": "boolean",
+      "tags": ["string"],
+      "thumbnailUrl": "string",
+      "timestamp": "number",
+      "title": "string",
+      "type": "string"
+    }
+  },
+  "premiumTables": {
+    "{policyId}": {
+      "{version}": {
+        "ageBands": "string",
+        "effectiveFrom": "string",
+        "limits": {
+          "dental": "number",
+          "inpatient": "number",
+          "maternity": "number",
+          "optical": "number",
+          "outpatient": "number"
+        }
+      }
+    }
+  },
+  "settings": {
+    "{userId}": {
+      "theme": "string"
+    }
+  },
+  "socialPosts": {
+    "{userId}": {
+      "{postId}": {
+        "activitySession": "string (optional)",
+        "commentsCount": "number",
+        "createdAt": "timestamp",
+        "groupId": "string (optional)",
+        "imageUrl": "string (optional)",
+        "likesCount": "number",
+        "text": "string"
+      }
+    }
+  },
+  "socialUsers": {
+    "{userId}": {
+      "avatarUrl": "string",
+      "bio": "string",
+      "displayName": "string",
+      "followingCount": "number",
+      "friends": {
+        "{userId}": {
+          "since": "timestamp"
+        }
+      },
+      "joinedAt": "timestamp",
+      "username": "string"
+    }
+  },
+  "supportConversations": {
+    "{userId}": {
+      "{supportConversationId}": {
+        "lastMessage": "string",
+        "lastMessageAt": "number",
+        "otherUserId": "string",
+        "unreadCount": "number"
+      }
+    }
+  },
+  "supportMessages": {
+    "{supportConversationId}": {
+      "{messageId}": {
+        "createdAt": "timestamp",
+        "read": "boolean",
+        "senderUserId": "string",
+        "text": "string"
+      }
+    }
+  },
+  "userSubscriptions": {
+    "{userId}": {
+      "{subscriptionId}": {
+        "beneficiariesCount": "number",
+        "billingPeriod": "string (monthly | yearly)",
+        "cancelledAt": "timestamp | null",
+        "createdAt": "number (ms)",
+        "issuedPolicyId": "string",
+        "nextBillingDate": "string (ISO 8601) | null",
+        "paymentId": "string",
+        "paymentMethod": "string",
+        "planId": "string",
+        "policyId": "string",
+        "status": "string (active | cancelled)"
+      }
+    }
+  },
+  "users": {
+    "{userId}": {
+      "age": "number",
+      "createdAt": "string (ISO 8601)",
+      "dateOfBirth": "string (YYYY-MM-DD)",
+      "displayName": "string",
+      "email": "string",
+      "gender": "string",
+      "height": "number",
+      "isActive": "boolean",
+      "phoneNumber": "string",
+      "profilePicUrl": "string",
+      "role": "string",
+      "updatedAt": "string (ISO 8601)",
+      "userId": "string",
+      "weight": "number"
+    }
+  }
+}
